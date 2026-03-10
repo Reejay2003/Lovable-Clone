@@ -1,0 +1,210 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Scripts (deferred so the DOM is ready) -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="calculator" role="application" aria-label="Calculator">
+        <!-- Display -->
+        <div class="display" id="display" role="textbox" aria-live="polite" aria-label="Calculator display">
+            0
+        </div>
+
+        <!-- Buttons Grid -->
+        <div class="buttons" role="grid" aria-label="Calculator buttons">
+            <!-- Row 1 -->
+            <button type="button"
+                    class="btn"
+                    data-action="clear"
+                    data-value="C"
+                    aria-label="Clear"
+                    role="gridcell">
+                C
+            </button>
+
+            <button type="button"
+                    class="btn"
+                    data-action="backspace"
+                    data-value="←"
+                    aria-label="Backspace"
+                    role="gridcell">
+                &#8592;
+            </button>
+
+            <button type="button"
+                    class="btn"
+                    data-action="operator"
+                    data-value="/"
+                    aria-label="Divide"
+                    role="gridcell">
+                ÷
+            </button>
+
+            <button type="button"
+                    class="btn"
+                    data-action="operator"
+                    data-value="*"
+                    aria-label="Multiply"
+                    role="gridcell">
+                ×
+            </button>
+
+            <!-- Row 2 -->
+            <button type="button"
+                    class="btn"
+                    data-action="digit"
+                    data-value="7"
+                    aria-label="Seven"
+                    role="gridcell">
+                7
+            </button>
+
+            <button type="button"
+                    class="btn"
+                    data-action="digit"
+                    data-value="8"
+                    aria-label="Eight"
+                    role="gridcell">
+                8
+            </button>
+
+            <button type="button"
+                    class="btn"
+                    data-action="digit"
+                    data-value="9"
+                    aria-label="Nine"
+                    role="gridcell">
+                9
+            </button>
+
+            <button type="button"
+                    class="btn"
+                    data-action="operator"
+                    data-value="-"
+                    aria-label="Subtract"
+                    role="gridcell">
+                −
+            </button>
+
+            <!-- Row 3 -->
+            <button type="button"
+                    class="btn"
+                    data-action="digit"
+                    data-value="4"
+                    aria-label="Four"
+                    role="gridcell">
+                4
+            </button>
+
+            <button type="button"
+                    class="btn"
+                    data-action="digit"
+                    data-value="5"
+                    aria-label="Five"
+                    role="gridcell">
+                5
+            </button>
+
+            <button type="button"
+                    class="btn"
+                    data-action="digit"
+                    data-value="6"
+                    aria-label="Six"
+                    role="gridcell">
+                6
+            </button>
+
+            <button type="button"
+                    class="btn"
+                    data-action="operator"
+                    data-value="+"
+                    aria-label="Add"
+                    role="gridcell">
+                +
+            </button>
+
+            <!-- Row 4 -->
+            <button type="button"
+                    class="btn"
+                    data-action="digit"
+                    data-value="1"
+                    aria-label="One"
+                    role="gridcell">
+                1
+            </button>
+
+            <button type="button"
+                    class="btn"
+                    data-action="digit"
+                    data-value="2"
+                    aria-label="Two"
+                    role="gridcell">
+                2
+            </button>
+
+            <button type="button"
+                    class="btn"
+                    data-action="digit"
+                    data-value="3"
+                    aria-label="Three"
+                    role="gridcell">
+                3
+            </button>
+
+            <button type="button"
+                    class="btn"
+                    data-action="equals"
+                    data-value="="
+                    aria-label="Equals"
+                    role="gridcell">
+                =
+            </button>
+
+            <!-- Row 5 -->
+            <button type="button"
+                    class="btn"
+                    data-action="digit"
+                    data-value="0"
+                    aria-label="Zero"
+                    role="gridcell"
+                    style="grid-column: span 2;">
+                0
+            </button>
+
+            <button type="button"
+                    class="btn"
+                    data-action="digit"
+                    data-value="."
+                    aria-label="Decimal point"
+                    role="gridcell">
+                .
+            </button>
+        </div>
+    </main>
+</body>
+</html>
+```
+
+**Explanation of key points**
+
+* **Responsive meta tag** – ensures the UI scales on mobile devices.  
+* **External assets** – `styles.css` for styling, `script.js` (deferred) for behavior.  
+* **Semantic structure** – `<main>` with `role="application"` to indicate an interactive app.  
+* **Display** – a `<div>` with `role="textbox"` and `aria-live="polite"` so screen‑readers announce changes.  
+* **Buttons** – native `<button>` elements (keyboard‑focusable by default) with:
+  * `data-action` describing the type of operation (digit, operator, clear, backspace, equals).  
+  * `data-value` holding the actual symbol/value.  
+  * `aria-label` giving a readable description for assistive tech.  
+  * `role="gridcell"` to fit inside the parent `role="grid"` container, aiding navigation.  
+* **Layout hints** – the `style="grid-column: span 2;"` on the `0` button is optional and can be overridden by CSS to make the zero button twice as wide.  
+
+This file provides a clean, accessible DOM that the accompanying CSS and JavaScript can target.
